@@ -1,12 +1,231 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gong-Beta testen</title>
+<meta name="description" content="Teste als Erstes, was in Gong als Nächstes kommt: Stundenplan aus IServ und WebUntis mit Microsoft, IServ oder Zwei-Faktor.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFC93C">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Gong-Beta testen">
+<meta property="og:description" content="Stundenplan aus IServ und WebUntis mit Microsoft, IServ oder Zwei-Faktor. Hilf mit, es fertig zu machen.">
 <meta property="og:image" content="https://gong-widget.github.io/og.png">
-<script>location.replace("https://github.com/LeviiiCraft/gong-untis-widget/blob/beta-schulmanager/BETA.md" + location.hash)</script>
-<meta http-equiv="refresh" content="1;url=https://github.com/LeviiiCraft/gong-untis-widget/blob/beta-schulmanager/BETA.md">
-<style>body{font:600 18px/1.4 -apple-system,system-ui,sans-serif;display:grid;place-content:center;min-height:90vh;margin:0;padding:20px;text-align:center;background:#FFC93C;color:#2B1D00}a{color:inherit}</style>
-</head><body><p><a href="https://github.com/LeviiiCraft/gong-untis-widget/blob/beta-schulmanager/BETA.md">Weiter zur Beta-Anleitung</a></p></body></html>
+<link rel="canonical" href="https://gong-widget.github.io/beta/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFC93C'/%3E%3Cpath transform='translate(4 4)' fill='%232B1D00' d='M12 2.2a1.6 1.6 0 0 0-1.6 1.6v.5A6.2 6.2 0 0 0 5.8 10.4v3.7l-1.7 2.5a1 1 0 0 0 .8 1.6h14.2a1 1 0 0 0 .8-1.6l-1.7-2.5v-3.7a6.2 6.2 0 0 0-4.6-6.1v-.5A1.6 1.6 0 0 0 12 2.2zM9.4 19.4a2.6 2.6 0 0 0 5.2 0z'/%3E%3C/svg%3E">
+<style>
+:root{--gold:#FFC93C;--ink:#14161B;--on:#2B1D00;--bg:#F4F6FA;--card:#fff;--dim:#5D6472;--line:#E3E7EE;--red:#E5364E;--green:#1F9D5C;--violet:#6A55E8;--r:28px}
+@media (prefers-color-scheme:dark){:root{--ink:#F5F6F8;--bg:#0E1117;--card:#181C25;--dim:#9AA1AE;--line:#262B36}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--gold);display:grid;place-items:center;flex-shrink:0}
+.logo svg{width:24px;height:24px}
+header{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+header b{font-size:21px;letter-spacing:-.3px}
+header nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+header nav a{text-decoration:none;color:var(--dim);font-weight:600;font-size:15px}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 26px;font:700 17px ui-rounded,-apple-system,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--gold);color:var(--on);box-shadow:0 10px 30px -10px rgba(255,170,0,.65)}
+.btn.main:hover{box-shadow:0 14px 36px -10px rgba(255,170,0,.8)}
+.btn.soft{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:10px 18px;font-size:15px}
+.btn svg{width:20px;height:20px}
+@media (max-width:640px){header nav a:not(.btn){display:none}}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:color-mix(in srgb,var(--ink) 85%,#805300);font-weight:700;font-size:14px}
+h1{font-size:clamp(42px,6.4vw,74px);line-height:1.02;letter-spacing:-2px;margin:18px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(120deg,#FFB800,#FF7A59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--dim);max-width:540px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--dim);font-size:15px;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust i{width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
+.note-android{display:none;margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--dim)}
+.android .note-android{display:block}
+section{padding:72px 0}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 14px;font-weight:800}
+.sub{color:var(--dim);font-size:19px;max-width:640px;margin:0 0 36px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.card .em{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:20px;letter-spacing:-.3px}
+.card p{margin:0;color:var(--dim);font-size:16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.steps .card{position:relative;padding-top:62px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:24px;width:32px;height:32px;border-radius:10px;background:var(--gold);color:var(--on);display:grid;place-items:center;font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 22px;margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--dim);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--dim)}
+.faq{max-width:800px;margin:0 auto}
+footer{padding:40px 0 60px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{text-decoration:none;font-weight:600}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header .logo,header b{text-decoration:none}
+header .home{display:flex;gap:12px;align-items:center;text-decoration:none}
+.badge{font-size:12px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:8px;background:var(--violet);color:#fff}
+.hero{padding-top:72px;padding-bottom:24px;text-align:center}
+.hero .lead{margin-left:auto;margin-right:auto;max-width:620px}
+.hero .ctas,.hero .trust{justify-content:center}
+.hint{display:none;max-width:560px;margin:22px auto 0;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--gold) 22%,var(--card));font-size:16px;text-align:left}
+.inapp .hint.app,.android .hint.droid{display:block}
+section{padding:52px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.way{display:flex;flex-direction:column;padding:28px;min-width:0}
+.way h3{font-size:24px;margin:12px 0 4px}
+.way ol{margin:18px 0 24px;padding:0;list-style:none;counter-reset:w;display:grid;gap:14px}
+.way li{counter-increment:w;display:flex;gap:12px}
+.way li::before{content:counter(w);flex-shrink:0;width:28px;height:28px;border-radius:9px;background:var(--gold);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:15px}
+.way .btn{margin-top:auto;width:100%}
+.way .pill{align-self:flex-start}
+.code{margin-top:14px;padding:0 18px}
+.code summary{font-size:15px;padding:14px 0}
+.code pre{margin:0 0 16px;max-height:220px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--dim);user-select:all;-webkit-user-select:all}
+.warn{margin-top:16px;border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:color-mix(in srgb,var(--red) 7%,var(--card))}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="home" href="/" aria-label="Zur Startseite von Gong"><div class="logo"><svg viewBox="0 0 24 24" fill="#2B1D00" aria-hidden="true"><path d="M12 2.2a1.6 1.6 0 0 0-1.6 1.6v.5A6.2 6.2 0 0 0 5.8 10.4v3.7l-1.7 2.5a1 1 0 0 0 .8 1.6h14.2a1 1 0 0 0 .8-1.6l-1.7-2.5v-3.7a6.2 6.2 0 0 0-4.6-6.1v-.5A1.6 1.6 0 0 0 12 2.2zM9.4 19.4a2.6 2.6 0 0 0 5.2 0z"/></svg></div><b>Gong</b></a><span class="badge">BETA</span>
+  <nav><a href="#neu">Neu</a><a href="#anmelden">Anmelden</a><a href="#fragen">Fragen</a><a class="btn main small" href="#installieren">Installieren</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <span class="pill">🧪 <span id="version">Aktuelle Beta</span></span>
+  <h1>Teste, was <em>als Nächstes</em> kommt.</h1>
+  <p class="lead">Dein Stundenplan steht in IServ, oder du meldest dich bei WebUntis mit Microsoft, IServ oder Zwei-Faktor an? Dann bist du hier richtig. Hilf mit, damit es bald bei allen klappt.</p>
+  <div class="ctas">
+    <a class="btn main" href="https://raw.githubusercontent.com/LeviiiCraft/gong-untis-widget/beta/Gong.js" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>Beta laden</a>
+    <button class="btn soft" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.500A1.500 1.500 0 0 1 3 13.500v-9A1.500 1.500 0 0 1 4.500 3h9A1.500 1.500 0 0 1 15 4.500V5"/></svg>Code kopieren</button>
+  </div>
+  <div class="hint app">Du bist gerade in einer App wie TikTok oder Instagram. Dort klappt der Download oft nicht. Öffne <b>gong-widget.github.io/beta</b> am besten in Safari.</div>
+  <div class="hint droid">Gong gibt es nur fürs iPhone und iPad. Schick den Link gern an jemanden aus deiner Klasse, der eins hat.</div>
+  <div class="trust"><span><i>✓</i>Kostenlos</span><span><i>✓</i>Einstellungen bleiben</span><span><i>✓</i>Jederzeit zurück</span></div>
+</div>
+
+<section id="neu">
+  <div class="wrap">
+    <div class="center"><h2>Das gibt es nur in der Beta</h2><p class="sub">Beides ist noch nicht mit echten Konten erprobt. Es kann also haken, und genau dafür brauchen wir dich.</p></div>
+    <div class="two">
+      <div class="card"><div class="em" style="background:#DCEBFF">🏫</div><h3>Stundenplan aus IServ</h3><p>Für Schulen, die ihren Plan direkt in IServ haben. Gong liest das bunte und das schlichte Stundenplan-Modul.</p></div>
+      <div class="card"><div class="em" style="background:#E5E4FF">🔑</div><h3>WebUntis ohne normales Passwort</h3><p>Für alle, die sich bei WebUntis mit Microsoft, IServ oder Zwei-Faktor anmelden.</p></div>
+    </div>
+    <p class="center" style="color:var(--dim);margin:22px auto 0;max-width:640px">Du nutzt Schulmanager, Sdui, das Schulportal Hessen oder WebUntis mit Passwort? Das kann schon das <a href="/">normale Gong</a>.</p>
+  </div>
+</section>
+
+<section id="installieren">
+  <div class="wrap">
+    <div class="center"><h2>Beta installieren</h2><p class="sub">Du brauchst ein iPhone oder iPad und die kostenlose App <a href="https://apps.apple.com/app/scriptable/id1405459188">Scriptable</a>. Es dauert etwa fünf Minuten.</p></div>
+    <div class="two">
+      <div class="card way">
+        <span class="pill">Gong ist neu für dich</span>
+        <h3>Datei laden</h3><p>Am einfachsten, wenn du Gong noch nicht hast.</p>
+        <ol>
+          <li><span>Diese Seite in Safari öffnen und auf <b>Beta laden</b> tippen.</span></li>
+          <li><span>Den Download öffnen, dann <b>Teilen</b> → <b>Scriptable</b> → <b>Add to My Scripts</b>.</span></li>
+          <li><span><b>Gong</b> in Scriptable antippen und einrichten.</span></li>
+        </ol>
+        <a class="btn main" href="https://raw.githubusercontent.com/LeviiiCraft/gong-untis-widget/beta/Gong.js" data-dl><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>Beta laden</a>
+      </div>
+      <div class="card way">
+        <span class="pill">Du hast Gong schon</span>
+        <h3>Code einfügen</h3><p>Ersetzt dein Gong durch die Beta. Login und Einstellungen bleiben.</p>
+        <ol>
+          <li><span>Auf <b>Code kopieren</b> tippen.</span></li>
+          <li><span>In Scriptable oben rechts auf <b>+</b> tippen und den Code einfügen.</span></li>
+          <li><span>Unten rechts auf <b>▶︎</b> tippen. Gong öffnet sich, das „Untitled Script“ kannst du löschen.</span></li>
+        </ol>
+        <button class="btn main" type="button" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15H4.500A1.500 1.500 0 0 1 3 13.500v-9A1.500 1.500 0 0 1 4.500 3h9A1.500 1.500 0 0 1 15 4.500V5"/></svg>Code kopieren</button>
+        <details class="code"><summary>Code ansehen</summary><pre id="code">// Gong-Beta installieren: in Scriptable einfügen und einmal starten
+const url = "https://raw.githubusercontent.com/LeviiiCraft/gong-untis-widget/beta/Gong.js";
+const code = await new Request(url).loadString();
+if (!code.startsWith("// Variables used by Scriptable.") || !code.includes("Script.complete()")) throw new Error("Download unvollständig, bitte noch mal starten.");
+const fm = module.filename.includes("/Mobile Documents/") ? FileManager.iCloud() : FileManager.local();
+const gong = module.filename.replace(/[^/]+$/, "Gong.js");
+fm.writeString(gong, code);
+Safari.open("scriptable:///run/Gong");</pre></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="anmelden">
+  <div class="wrap">
+    <div class="center"><h2>So meldest du dich an</h2><p class="sub">Beim Einrichten fragt Gong zuerst nach deiner Schule.</p></div>
+    <div class="two">
+      <div class="card"><h3>Mit IServ</h3><p>Tippe bei der Schulsuche auf <b>IServ oder Adresse eingeben</b> und gib die Adresse ein, unter der du IServ im Browser öffnest, zum Beispiel schule.de. Deine IServ-Mailadresse geht auch. Danach meldest du dich mit deinem IServ-Login an.</p></div>
+      <div class="card"><h3>WebUntis mit Microsoft, IServ oder Zwei-Faktor</h3><p>Such deine Schule, tippe auf <b>Microsoft, IServ oder Zwei-Faktor?</b> und folge den drei Schritten auf dem Bildschirm.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap">
+    <div class="center"><h2>Sag uns, ob es klappt</h2><p class="sub">Auch ein kurzes „geht“ hilft schon. Am meisten bringen uns diese drei Fragen.</p></div>
+    <div class="grid">
+      <div class="card"><div class="em" style="background:#FFF3CC">🔓</div><h3>Klappt die Anmeldung?</h3><p>Wenn nicht: Welche Meldung kommt?</p></div>
+      <div class="card"><div class="em" style="background:#DDF4E6">📅</div><h3>Stimmt der Plan?</h3><p>Vergleiche Fächer, Uhrzeiten und Räume mit deinem Portal.</p></div>
+      <div class="card"><div class="em" style="background:#FFE3E5">❌</div><h3>Siehst du Ausfälle?</h3><p>Und zeigt Gong in den Ferien wirklich keinen Unterricht?</p></div>
+    </div>
+    <div class="card warn"><h3>Schick niemandem dein Passwort</h3><p>Auch uns nicht, genauso wenig deinen Schlüssel oder den QR-Code. Mach auf Screenshots Namen unkenntlich. Bei IServ hilft uns <b>Mehr → IServ-Diagnose kopieren</b>, darin stehen keine Namen und keine Fächer.</p></div>
+    <div class="ctas" style="justify-content:center;margin-top:28px"><a class="btn main" href="https://www.tiktok.com/@gong.widget">Auf TikTok schreiben</a><a class="btn soft" href="https://github.com/LeviiiCraft/gong-untis-widget/issues/new/choose">Auf GitHub melden</a></div>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="wrap faq">
+    <h2 class="center">Fragen</h2>
+    <details><summary>Bekomme ich weiter Updates?</summary><p>Ja, direkt in Gong. Solange du etwas nutzt, das es nur in der Beta gibt, bekommst du neue Betas. Ist es für alle fertig, bringen dich die nächsten Updates von selbst zurück zum normalen Gong.</p></details>
+    <details><summary>Ich habe schon eine ältere Beta. Was muss ich tun?</summary><p>Ist sie älter als Version 1.9.4, installiere sie einmal neu, am besten mit dem Code oben. Nimm dafür nicht das Update in der App. Danach läuft es von selbst.</p></details>
+    <details><summary>Wie komme ich zurück zum normalen Gong?</summary><p>Lade Gong neu von der <a href="/#installieren">Startseite</a> und ersetze damit die Beta. Deine Einstellungen bleiben auch dann.</p></details>
+    <details><summary>Ist das sicher?</summary><p>Die Beta ist genauso aufgebaut wie das normale Gong: kein eigener Server, dein Login liegt im Schlüsselbund deines iPhones und geht nur an das Portal deiner Schule.</p></details>
+    <details><summary>Wo gibt es die ausführliche Anleitung?</summary><p>Auf <a href="https://github.com/LeviiiCraft/gong-untis-widget/blob/beta/BETA.md">GitHub</a>, auch mit Hinweisen zu allen anderen Portalen.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 LeviiiCraft. Alle Rechte vorbehalten. Inoffiziell, nicht mit IServ, Untis, Microsoft oder den anderen Portalen verbunden.</span>
+  <span><a href="/">Startseite</a> · <a href="https://github.com/LeviiiCraft/gong-untis-widget/blob/beta/CHANGELOG.md">Neuigkeiten</a> · <a href="https://github.com/LeviiiCraft/gong-untis-widget#datenschutz">Datenschutz</a> · <a href="https://github.com/LeviiiCraft/gong-untis-widget/blob/main/LICENSE">Lizenz</a></span>
+</div></footer>
+
+<script>
+const RAW = "https://raw.githubusercontent.com/LeviiiCraft/gong-untis-widget/beta/", ua = navigator.userAgent, all = (s, f) => document.querySelectorAll(s).forEach(f);
+const apple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (/Android/.test(ua)) document.body.classList.add("android");
+else if (/TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(ua)) document.body.classList.add("inapp");
+const toast = text => { document.querySelector(".toast")?.remove(); const t = Object.assign(document.createElement("div"), { className: "toast", textContent: text }); document.body.append(t); setTimeout(() => t.remove(), 2600); };
+fetch(RAW + "version.json").then(r => r.json()).then(j => { if (/^\d+\.\d+\.\d+$/.test(j.version)) document.getElementById("version").textContent = "Aktuelle Beta: Version " + j.version; }).catch(() => {});
+// GitHub zeigt die Datei nur als Text an. Deshalb holt die Seite sie vorher und gibt sie als Download weiter
+if (apple) fetch(RAW + "Gong.js").then(r => r.ok ? r.text() : "").then(code => {
+  if (!code.startsWith("// Variables used by Scriptable.") || !code.includes("Script.complete()")) return;
+  const url = URL.createObjectURL(new Blob([code], { type: "application/octet-stream" }));
+  all("[data-dl]", a => { a.href = url; a.download = "Gong.js"; });
+}).catch(() => {});
+else all("[data-dl]", a => a.addEventListener("click", e => { e.preventDefault(); toast("Öffne diese Seite auf deinem iPhone"); }));
+all("[data-copy]", b => b.addEventListener("click", async () => {
+  const pre = document.getElementById("code");
+  try { await navigator.clipboard.writeText(pre.textContent); toast("Code kopiert, jetzt in Scriptable einfügen"); }
+  catch (e) { pre.parentElement.open = true; pre.scrollIntoView({ block: "center" }); toast("Bitte den Code gedrückt halten und kopieren"); }
+}));
+</script>
+</body>
+</html>
