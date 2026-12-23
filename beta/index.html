@@ -196,7 +196,7 @@ Safari.open("scriptable:///run/Gong");</pre></details>
 <section id="fragen">
   <div class="wrap faq">
     <h2 class="center">Fragen</h2>
-    <details><summary>Bekomme ich weiter Updates?</summary><p>Ja, direkt in Gong. Solange du etwas nutzt, das es nur in der Beta gibt, bekommst du neue Betas. Ist es für alle fertig, bringen dich die nächsten Updates von selbst zurück zum normalen Gong.</p></details>
+    <details><summary>Bekomme ich weiter Updates?</summary><p>Ja, direkt in Gong. Du bekommst neue Betas, bis alles Neue für alle fertig ist. Dann bringt dich ein Update von selbst zurück zum normalen Gong.</p></details>
     <details><summary>Ich habe schon eine ältere Beta. Was muss ich tun?</summary><p>Ist sie älter als Version 1.9.4, installiere sie einmal neu, am besten mit dem Code oben. Nimm dafür nicht das Update in der App. Danach läuft es von selbst.</p></details>
     <details><summary>Wie komme ich zurück zum normalen Gong?</summary><p>Lade Gong neu von der <a href="/#installieren">Startseite</a> und ersetze damit die Beta. Deine Einstellungen bleiben auch dann.</p></details>
     <details><summary>Ist das sicher?</summary><p>Die Beta ist genauso aufgebaut wie das normale Gong: kein eigener Server, dein Login liegt im Schlüsselbund deines iPhones und geht nur an das Portal deiner Schule.</p></details>
@@ -216,9 +216,9 @@ const apple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" 
 if (/Android/.test(ua)) document.body.classList.add("android");
 else if (/TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(ua)) document.body.classList.add("inapp");
 const toast = text => { document.querySelector(".toast")?.remove(); const t = Object.assign(document.createElement("div"), { className: "toast", textContent: text }); document.body.append(t); setTimeout(() => t.remove(), 2600); };
-fetch(RAW + "version.json").then(r => r.json()).then(j => { if (/^\d+\.\d+\.\d+$/.test(j.version)) document.getElementById("version").textContent = "Aktuelle Beta: Version " + j.version; }).catch(() => {});
+fetch(RAW + "version.json", { cache: "no-store" }).then(r => r.json()).then(j => { if (/^\d+\.\d+\.\d+$/.test(j.version)) document.getElementById("version").textContent = "Aktuelle Beta: Version " + j.version; }).catch(() => {});
 // GitHub zeigt die Datei nur als Text an. Deshalb holt die Seite sie vorher und gibt sie als Download weiter
-if (apple) fetch(RAW + "Gong.js").then(r => r.ok ? r.text() : "").then(code => {
+if (apple) fetch(RAW + "Gong.js", { cache: "no-store" }).then(r => r.ok ? r.text() : "").then(code => {
   if (!code.startsWith("// Variables used by Scriptable.") || !code.includes("Script.complete()")) return;
   const url = URL.createObjectURL(new Blob([code], { type: "application/octet-stream" }));
   all("[data-dl]", a => { a.href = url; a.download = "Gong.js"; });
