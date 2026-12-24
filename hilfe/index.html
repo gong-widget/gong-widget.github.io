@@ -115,6 +115,8 @@ details{scroll-margin-top:84px}
 details ol{margin:0 0 20px;padding-left:22px;color:var(--dim)}
 details li{margin-top:6px}
 .msg{white-space:pre-wrap;margin:18px 0;padding:18px;border-radius:18px;background:var(--bg);font:inherit;font-size:16px;user-select:all;-webkit-user-select:all}
+.guide li{margin-bottom:22px}
+.guide img{width:100%;max-width:300px;margin-top:12px;border-radius:20px;border:1px solid var(--line)}
 </style>
 </head>
 <body>
@@ -175,7 +177,19 @@ details li{margin-top:6px}
     <details id="plan"><summary>Mein Plan ist leer oder falsch</summary><ol><li>Vergleich ihn mit deinem Portal. In den Ferien ist er normalerweise leer.</li><li>Installiere unter <b>Mehr → Updates</b> die neueste Version.</li><li>Melde dich unter <b>Mehr → Ändern</b> neu an.</li></ol><p>Bei Sdui, EduPage, IServ und dem Schulportal Hessen hilft uns auch die <b>Diagnose</b> unter „Mehr“. Darin stehen keine Namen und keine Fächer.</p></details>
     <details id="fach"><summary>Ein Fach fehlt oder heißt falsch</summary><ol><li>Öffne in Gong <b>Mehr → Fächer</b>.</li><li>Tippe auf das Fach und ändere Name, Farbe und Symbol. Gong merkt sich das für dieses Kürzel, auch in den Widgets.</li></ol><p>In der Liste stehen nur Fächer aus deinem geladenen Plan. In den Ferien können deshalb welche fehlen, die tauchen später wieder auf. Kennt Gong dein Kürzel nicht, schreib mir das Kürzel und das richtige Fach, dann kann ich es für alle ergänzen.</p></details>
     <details id="verbindung"><summary>Da steht „Keine Verbindung“</summary><p>Schließ Scriptable ganz und öffne Gong noch mal. Prüf auch, ob es ein Update gibt: Seit Version 1.11.0 versucht Gong es bei der Schulsuche von selbst noch mal. Klappt es weiter nicht, installiere Gong neu, deine Einstellungen bleiben.</p></details>
-    <details id="siri-frage"><summary>Siri will eine Nachricht schicken oder öffnet Scriptable</summary><p>Sag nicht alles in einem Satz. Bei „Frag Gong, was sind …“ glaubt Siri oft, du willst jemandem schreiben.</p><ol><li>Sag nur „Hey Siri, Frag Gong“.</li><li>Warte, bis Siri „Was willst du wissen?“ fragt.</li><li>Stell dann deine Frage.</li></ol><p>Noch einfacher geht es mit den einzelnen Kurzbefehlen unter <b>Mehr → Siri</b>, zum Beispiel „Hey Siri, was sind meine Hausaufgaben?“. Öffnet sich dabei Scriptable, liegt das vermutlich an der neuen Scriptable-Version. Bei gesperrtem iPhone klappt es oft trotzdem.</p></details>
+    <details id="siri-frage"><summary>Siri will eine Nachricht schicken</summary><p>Sag nicht alles in einem Satz. Bei „Frag Gong, was sind …“ glaubt Siri oft, du willst jemandem schreiben.</p><ol><li>Sag nur „Hey Siri, Frag Gong“.</li><li>Warte, bis Siri „Was willst du wissen?“ fragt.</li><li>Stell dann deine Frage.</li></ol><p>Noch einfacher geht es mit den einzelnen Kurzbefehlen unter <b>Mehr → Siri</b>. Dann reicht zum Beispiel „Hey Siri, was sind meine Hausaufgaben?“.</p></details>
+    <details id="siri-pruefen"><summary>Siri antwortet nicht oder öffnet Scriptable</summary>
+      <p>Mit diesen Schritten prüfst du den Kurzbefehl. Die Bilder zeigen „Was ist meine nächste Stunde?“, bei den anderen ist es genauso.</p>
+      <ol class="guide">
+        <li><b>Kurzbefehl öffnen.</b> Aktualisiere zuerst Scriptable im App Store. Öffne dann die App Kurzbefehle, halt den Kurzbefehl gedrückt und tippe auf „Bearbeiten“. So muss er aussehen: oben das Script Gong, darunter „Script Result sprechen“. Bei „Frag Gong“ steht darüber noch eine Aktion, die nach deiner Frage fragt.<img src="/hilfe/siri-1.webp" width="640" height="695" loading="lazy" alt="Der Kurzbefehl: Run saved script named Gong, darunter Script Result sprechen. Unten in der Leiste ist das i markiert"></li>
+        <li><b>Script prüfen.</b> Steht dort nicht „Gong“, tippe auf den Namen und wähle <b>Gong</b> aus. Fehlt Gong in der Liste, heißt dein Script in Scriptable anders. Benenn es dort in „Gong“ um.<img src="/hilfe/siri-2.webp" width="640" height="239" loading="lazy" alt="Die Auswahl der Scripts, bei Gong ist ein Haken"></li>
+        <li><b>Schalter prüfen.</b> Tippe neben „Gong“ auf den kleinen Pfeil. <b>Open When Run</b> muss aus sein, sonst öffnet sich Scriptable jedes Mal.</li>
+        <li><b>Details öffnen.</b> Tippe unten auf das <b>i</b>, im ersten Bild ist es gelb markiert, und dann auf <b>Datenschutz</b>. Willst du Gong auf der Uhr fragen, schalte hier auch „Auf Apple Watch zeigen“ ein.<img src="/hilfe/siri-3.webp" width="640" height="1064" loading="lazy" alt="Die Details des Kurzbefehls, Datenschutz ist markiert"></li>
+        <li><b>Beides erlauben.</b> Schalte <b>Ausführung im Sperrzustand erlauben</b> und <b>Scriptable</b> ein. Fehlt Scriptable dort, starte den Kurzbefehl einmal mit dem Dreieck unten rechts und tippe auf „Erlauben“.<img src="/hilfe/siri-4.webp" width="640" height="624" loading="lazy" alt="Datenschutz: Ausführung im Sperrzustand und Scriptable sind eingeschaltet"></li>
+        <li><b>Ausprobieren.</b> Frag Siri noch mal, am besten auch bei gesperrtem iPhone.</li>
+      </ol>
+      <p>Öffnet sich Scriptable trotzdem, liegt das vermutlich an der neuen Scriptable-Version und nicht an deinen Einstellungen. Bei gesperrtem iPhone klappt es oft trotzdem.</p>
+    </details>
     <details id="siri"><summary>Ein Siri-Kurzbefehl lässt sich nicht hinzufügen</summary><p>Steht dort „Verbindung zur Galerie konnte nicht hergestellt werden“, kommt das von der Kurzbefehle-App. Warte kurz und tippe in Gong unter <b>Mehr → Siri</b> noch mal darauf. Das Widget läuft auch ohne Siri.</p></details>
   </div>
 </section>
