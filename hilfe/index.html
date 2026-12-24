@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hilfe zu Gong</title>
+<meta name="description" content="Geht Gong mit deiner Schule? Was tun, wenn die Anmeldung nicht klappt? Hier findest du sofort die Antwort.">
+<meta name="theme-color" content="#FFC93C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hilfe zu Gong">
+<meta property="og:description" content="Geht Gong mit deiner Schule? Was tun, wenn etwas nicht klappt? Hier findest du sofort die Antwort.">
+<meta property="og:image" content="https://gong-widget.github.io/og.png">
+<meta property="og:url" content="https://gong-widget.github.io/hilfe/">
+<link rel="canonical" href="https://gong-widget.github.io/hilfe/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23FFC93C'/%3E%3Cpath transform='translate(4 4)' fill='%232B1D00' d='M12 2.2a1.6 1.6 0 0 0-1.6 1.6v.5A6.2 6.2 0 0 0 5.8 10.4v3.7l-1.7 2.5a1 1 0 0 0 .8 1.6h14.2a1 1 0 0 0 .8-1.6l-1.7-2.5v-3.7a6.2 6.2 0 0 0-4.6-6.1v-.5A1.6 1.6 0 0 0 12 2.2zM9.4 19.4a2.6 2.6 0 0 0 5.2 0z'/%3E%3C/svg%3E">
+<style>
+:root{--gold:#FFC93C;--ink:#14161B;--on:#2B1D00;--bg:#F4F6FA;--card:#fff;--dim:#5D6472;--line:#E3E7EE;--red:#E5364E;--green:#1F9D5C;--violet:#6A55E8;--r:28px}
+@media (prefers-color-scheme:dark){:root{--ink:#F5F6F8;--bg:#0E1117;--card:#181C25;--dim:#9AA1AE;--line:#262B36}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--gold);display:grid;place-items:center;flex-shrink:0}
+.logo svg{width:24px;height:24px}
+header{position:sticky;top:0;z-index:5;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+header b{font-size:21px;letter-spacing:-.3px}
+header nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+header nav a{text-decoration:none;color:var(--dim);font-weight:600;font-size:15px}
+header nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:16px 26px;font:700 17px ui-rounded,-apple-system,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.btn:active{transform:scale(.97)}
+.btn.main{background:var(--gold);color:var(--on);box-shadow:0 10px 30px -10px rgba(255,170,0,.65)}
+.btn.main:hover{box-shadow:0 14px 36px -10px rgba(255,170,0,.8)}
+.btn.soft{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:10px 18px;font-size:15px}
+.btn svg{width:20px;height:20px}
+@media (max-width:640px){header nav a:not(.btn){display:none}}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:color-mix(in srgb,var(--ink) 85%,#805300);font-weight:700;font-size:14px}
+h1{font-size:clamp(42px,6.4vw,74px);line-height:1.02;letter-spacing:-2px;margin:18px 0 18px;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(120deg,#FFB800,#FF7A59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:20px;color:var(--dim);max-width:540px;margin:0 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--dim);font-size:15px;font-weight:600}
+.trust span{display:inline-flex;align-items:center;gap:7px}
+.trust i{width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
+.note-android{display:none;margin-top:16px;padding:12px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:15px;color:var(--dim)}
+.android .note-android{display:block}
+section{padding:72px 0}
+h2{font-size:clamp(32px,4.4vw,48px);line-height:1.08;letter-spacing:-1.2px;margin:0 0 14px;font-weight:800}
+.sub{color:var(--dim);font-size:19px;max-width:640px;margin:0 0 36px}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.card .em{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:20px;letter-spacing:-.3px}
+.card p{margin:0;color:var(--dim);font-size:16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.steps .card{position:relative;padding-top:62px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:24px;width:32px;height:32px;border-radius:10px;background:var(--gold);color:var(--on);display:grid;place-items:center;font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 22px;margin-top:10px}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--dim);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 20px;color:var(--dim)}
+.faq{max-width:800px;margin:0 auto}
+footer{padding:40px 0 60px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer a{text-decoration:none;font-weight:600}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+header .logo,header b{text-decoration:none}
+header .home{display:flex;gap:12px;align-items:center;text-decoration:none}
+.badge{font-size:12px;font-weight:800;letter-spacing:.6px;padding:4px 9px;border-radius:8px;background:var(--violet);color:#fff}
+.hero{padding-top:72px;padding-bottom:24px;text-align:center}
+.hero .lead{margin-left:auto;margin-right:auto;max-width:620px}
+.hero .ctas,.hero .trust{justify-content:center}
+.hint{display:none;max-width:560px;margin:22px auto 0;padding:14px 18px;border-radius:18px;background:color-mix(in srgb,var(--gold) 22%,var(--card));font-size:16px;text-align:left}
+.inapp .hint.app,.android .hint.droid{display:block}
+section{padding:52px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>.card:last-child:nth-child(3){grid-column:1/-1}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.way{display:flex;flex-direction:column;padding:28px;min-width:0}
+.way h3{font-size:24px;margin:12px 0 4px}
+.way ol{margin:18px 0 24px;padding:0;list-style:none;counter-reset:w;display:grid;gap:14px}
+.way li{counter-increment:w;display:flex;gap:12px}
+.way li::before{content:counter(w);flex-shrink:0;width:28px;height:28px;border-radius:9px;background:var(--gold);color:var(--on);display:grid;place-items:center;font-weight:800;font-size:15px}
+.way .btn{margin-top:auto;width:100%}
+.way .pill{align-self:flex-start}
+.code{margin-top:14px;padding:0 18px}
+.code summary{font-size:15px;padding:14px 0}
+.code pre{margin:0 0 16px;max-height:220px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace;color:var(--dim);user-select:all;-webkit-user-select:all}
+.warn{margin-top:16px;border-color:color-mix(in srgb,var(--red) 35%,var(--line));background:color-mix(in srgb,var(--red) 7%,var(--card))}
+h1{font-size:clamp(38px,6vw,64px)}
+.hero{padding-top:52px;padding-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:12px 20px;font:700 16px ui-rounded,-apple-system,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on)}
+.answers{max-width:800px;margin:20px auto 0;display:grid;gap:10px}
+.js .answer:not(.on){display:none}
+.answer h3{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.answer p+p{margin-top:10px}
+.tag{font-size:13px;letter-spacing:0;font-weight:800;padding:4px 10px;border-radius:9px;color:#fff;background:#17804A}
+.tag.beta{background:var(--violet)}.tag.no{background:#C92A42}
+.group{margin:34px 0 4px;font-size:20px}
+details{scroll-margin-top:84px}
+details ol{margin:0 0 20px;padding-left:22px;color:var(--dim)}
+details li{margin-top:6px}
+.msg{white-space:pre-wrap;margin:18px 0;padding:18px;border-radius:18px;background:var(--bg);font:inherit;font-size:16px;user-select:all;-webkit-user-select:all}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="home" href="/" aria-label="Zur Startseite von Gong"><div class="logo"><svg viewBox="0 0 24 24" fill="#2B1D00" aria-hidden="true"><path d="M12 2.2a1.6 1.6 0 0 0-1.6 1.6v.5A6.2 6.2 0 0 0 5.8 10.4v3.7l-1.7 2.5a1 1 0 0 0 .8 1.6h14.2a1 1 0 0 0 .8-1.6l-1.7-2.5v-3.7a6.2 6.2 0 0 0-4.6-6.1v-.5A1.6 1.6 0 0 0 12 2.2zM9.4 19.4a2.6 2.6 0 0 0 5.2 0z"/></svg></div><b>Gong</b></a>
+  <nav><a href="#portale">Portale</a><a href="#fragen">Fragen</a><a href="#schreiben">Schreiben</a><a class="btn main small" href="/#installieren">Laden</a></nav>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <h1>Wobei brauchst du <em>Hilfe?</em></h1>
+  <p class="lead">Hier findest du die meisten Antworten sofort, ohne auf eine Nachricht zu warten.</p>
+  <div class="hint droid">Du bist gerade auf Android. Gong gibt es leider nur für iPhone und iPad.</div>
+</div>
+
+<section id="portale">
+  <div class="wrap">
+    <div class="center"><h2>Geht meine Schule?</h2><p class="sub" style="margin-bottom:24px">Worin schaust du deinen Stundenplan nach?</p></div>
+    <div class="chips">
+      <button class="chip" type="button" aria-pressed="false" data-p="0">WebUntis</button>
+      <button class="chip" type="button" aria-pressed="false" data-p="1">Schulmanager</button>
+      <button class="chip" type="button" aria-pressed="false" data-p="2">Sdui</button>
+      <button class="chip" type="button" aria-pressed="false" data-p="3">EduPage</button>
+      <button class="chip" type="button" aria-pressed="false" data-p="4">Schulportal Hessen</button>
+      <button class="chip" type="button" aria-pressed="false" data-p="5">IServ</button>
+      <button class="chip" type="button" aria-pressed="false" data-p="6">DSBmobile</button>
+      <button class="chip" type="button" aria-pressed="false" data-p="7">Anderes Portal</button>
+    </div>
+    <div class="answers" aria-live="polite">
+    <div class="card answer" id="p0"><h3>WebUntis <span class="tag ok">Geht</span></h3><p>Such in Gong deine Schule und melde dich mit Benutzername und Passwort an.</p><p>Meldest du dich über <b>Microsoft, IServ, Portal Tirol oder mit Zwei-Faktor</b> an? Dann lies <a href="#sso">hier weiter</a>.</p></div>
+    <div class="card answer" id="p1"><h3>Schulmanager <span class="tag ok">Geht</span></h3><p>Such deine Schule und nimm den Eintrag, unter dem „Schulmanager“ steht. Melde dich mit E-Mail oder Benutzername und Passwort an. Über Microsoft oder IServ geht es dort noch nicht.</p></div>
+    <div class="card answer" id="p2"><h3>Sdui <span class="tag ok">Geht, noch neu</span></h3><p>Such deine Schule und nimm den Eintrag, unter dem „Sdui“ steht. Steht auf der Sdui-Seite deiner Schule „Einloggen mit Sdui“, klappt es wahrscheinlich noch nicht.</p></div>
+    <div class="card answer" id="p3"><h3>EduPage <span class="tag ok">Geht, noch neu</span></h3><p>Tippe bei der Schulsuche auf <b>EduPage oder Adresse eingeben</b> und gib die Adresse deiner Schule ein, zum Beispiel schule.edupage.org. Kennst du sie nicht, reicht das Wort edupage. Mit Google, Microsoft oder zweitem Faktor geht es noch nicht.</p></div>
+    <div class="card answer" id="p4"><h3>Schulportal Hessen <span class="tag ok">Geht, noch neu</span></h3><p>Such deine Schule und nimm den Eintrag, unter dem „Schulportal Hessen“ steht. Gong fragt danach, welchen Plan und welche Kurse du hast.</p></div>
+    <div class="card answer" id="p5"><h3>IServ <span class="tag beta">Nur in der Beta</span></h3><p>Steht dein Stundenplan direkt in IServ, probier die <a href="/beta">Beta</a>. Sie ist noch nicht mit echten Konten erprobt. Nutzt deine Schule IServ nur zum Anmelden bei WebUntis, lies <a href="#sso">hier weiter</a>.</p></div>
+    <div class="card answer" id="p6"><h3>DSBmobile <span class="tag no">Geht nicht</span></h3><p>DSBmobile zeigt oft nur Bilder oder PDFs, und dein eigener Stundenplan steht dort nicht. Frag mal, ob deine Schule zusätzlich eines der anderen Portale hat.</p></div>
+    <div class="card answer" id="p7"><h3>Anderes Portal <span class="tag no">Geht noch nicht</span></h3><p>Auch VpMobil24, beste.schule und DieSchulApp gehen noch nicht. Ob und wann neue Portale kommen, kann ich nicht versprechen. Neuigkeiten gibt es auf TikTok.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fragen">
+  <div class="wrap faq">
+    <h2 class="center">Häufige Fragen</h2>
+    <h3 class="group">Loslegen</h3>
+    <details id="android"><summary>Gibt es Gong für Android?</summary><p>Nein, noch nicht. Gong braucht die App Scriptable, und die gibt es nur für iPhone und iPad. Ob es mal eine Android-Version gibt, steht noch nicht fest. Neuigkeiten gibt es auf TikTok.</p></details>
+    <details id="installieren"><summary>Wie installiere ich Gong?</summary><p>Die Anleitung mit allen Schritten steht auf der <a href="/#installieren">Startseite</a>. Öffne sie am besten in Safari, in TikTok oder Instagram klappt der Download oft nicht.</p></details>
+    <details id="widget"><summary>Wie kommt das Widget auf den Home-Bildschirm?</summary><ol><li>Home-Bildschirm gedrückt halten, <b>Bearbeiten</b> → <b>Widget hinzufügen</b>.</li><li>Nach <b>Scriptable</b> suchen, Größe wählen, hinzufügen.</li><li>Das Widget gedrückt halten, <b>Widget bearbeiten</b>, bei Script <b>Gong</b> wählen.</li></ol></details>
+    <details id="mac"><summary>Geht Gong auf dem Mac?</summary><p>Eine eigene Mac-App gibt es nicht. Hast du ein iPhone, kann dein Mac aber dessen Widgets zeigen (ab macOS 14 und iOS 17). Mit Gong haben wir das noch nicht selbst getestet.</p><ol><li>Gong auf dem iPhone einrichten. Beide Geräte brauchen denselben Apple Account.</li><li>Am Mac unter <b>Systemeinstellungen → Schreibtisch &amp; Dock</b> die <b>iPhone-Widgets</b> einschalten.</li><li>Rechtsklick auf den Schreibtisch, <b>Widgets bearbeiten</b>, nach Scriptable suchen und das Widget auf den Schreibtisch ziehen.</li><li>Rechtsklick auf das Widget, <b>Widget bearbeiten</b>, bei Script <b>Gong</b> wählen.</li></ol><p>Das iPhone muss in der Nähe oder im selben WLAN sein.</p></details>
+    <details id="kosten"><summary>Kostet Gong etwas?</summary><p>Nein. Gong und Scriptable sind kostenlos, ohne Werbung und ohne Abo.</p></details>
+    <h3 class="group">Anmelden</h3>
+    <details id="schule"><summary>Gong findet meine Schule nicht</summary><ol><li>Such nur nach dem <b>Ort</b> statt nach dem ganzen Namen.</li><li>Schau oben nach, ob dein Portal überhaupt geht.</li><li>Tippe bei der Schulsuche auf <b>EduPage oder Adresse eingeben</b> und füg die Adresse ein, unter der du WebUntis oder EduPage im Browser öffnest.</li></ol></details>
+    <details id="passwort"><summary>Benutzername oder Passwort stimmt angeblich nicht</summary><ol><li>Melde dich mit denselben Daten auf der Webseite deines Portals an. Klappt es dort auch nicht, hilft dir nur deine Schule.</li><li>Prüf, ob du die richtige Schule und das richtige Portal gewählt hast.</li><li>Meldest du dich sonst über Microsoft, IServ oder Portal Tirol an, passt das normale Passwort nicht. Dann lies den nächsten Punkt.</li></ol></details>
+    <details id="sso"><summary>Ich melde mich bei WebUntis über Microsoft, IServ, Portal Tirol oder mit Zwei-Faktor an</summary><p>Das geht nur in der <a href="/beta">Beta</a>, mit einem Schlüssel statt dem Passwort. Es ist noch nicht mit echten Konten bestätigt.</p><ol><li>Installiere die <a href="/beta">Beta</a>.</li><li>Melde dich im Browser wie immer bei WebUntis an, tippe auf deinen Namen, dann auf <b>Freigaben</b> und bei „Zugriff über Untis Mobile“ auf <b>Anzeigen</b>.</li><li>Such in Gong deine Schule, tippe auf <b>Microsoft, IServ oder Zwei-Faktor?</b> und trag Benutzername und Schlüssel ein.</li></ol><p>Gibt es „Freigaben“ bei dir nicht, hat deine Schule das vielleicht abgeschaltet. Schick den Schlüssel niemandem, er ist wie ein Passwort.</p></details>
+    <details id="sicher"><summary>Ist das sicher?</summary><p>Gong hat keinen eigenen Server. Dein Login liegt im Schlüsselbund deines iPhones und geht nur an das Portal deiner Schule. Gong ist ein privates Projekt und nicht mit den Portalen verbunden.</p></details>
+    <h3 class="group">Wenn etwas nicht stimmt</h3>
+    <details id="alt"><summary>Das Widget zeigt einen alten Stand</summary><p>Wann Widgets neu laden, entscheidet iOS, meist alle 15 bis 30 Minuten. Öffne Gong einmal, dann holt es den Plan neu. Hilft das nicht, nimm das Widget weg und füg es neu hinzu.</p></details>
+    <details id="plan"><summary>Mein Plan ist leer oder falsch</summary><ol><li>Vergleich ihn mit deinem Portal. In den Ferien ist er normalerweise leer.</li><li>Installiere unter <b>Mehr → Updates</b> die neueste Version.</li><li>Melde dich unter <b>Mehr → Ändern</b> neu an.</li></ol><p>Bei Sdui, EduPage, IServ und dem Schulportal Hessen hilft uns auch die <b>Diagnose</b> unter „Mehr“. Darin stehen keine Namen und keine Fächer.</p></details>
+    <details id="verbindung"><summary>Da steht „Keine Verbindung“</summary><p>Schließ Scriptable ganz und öffne Gong noch mal. Prüf auch, ob es ein Update gibt: Seit Version 1.11.0 versucht Gong es bei der Schulsuche von selbst noch mal. Klappt es weiter nicht, installiere Gong neu, deine Einstellungen bleiben.</p></details>
+    <details id="siri"><summary>Ein Siri-Kurzbefehl lässt sich nicht hinzufügen</summary><p>Steht dort „Verbindung zur Galerie konnte nicht hergestellt werden“, kommt das von der Kurzbefehle-App. Warte kurz und tippe in Gong unter <b>Mehr → Siri</b> noch mal darauf. Das Widget läuft auch ohne Siri.</p></details>
+  </div>
+</section>
+
+<section id="schreiben">
+  <div class="wrap faq">
+    <div class="card">
+      <h2 style="font-size:32px">Nichts dabei?</h2>
+      <p>Dann schreib mir. Kopier den Text und füll ihn aus, so kann ich dir gleich helfen. Ich mache Gong in meiner Freizeit, die Antwort kann also ein paar Tage dauern.</p>
+      <pre class="msg" id="msg">Portal (z. B. WebUntis):
+Schule und Ort:
+iPhone oder iPad, iOS-Version:
+Gong-Version (steht unter „Mehr“):
+Was passiert, welche Meldung kommt:</pre>
+      <div class="ctas"><button class="btn main" id="copy" type="button">Text kopieren</button><a class="btn soft" href="https://www.tiktok.com/@gong.widget">Auf TikTok schreiben</a></div>
+      <p style="margin-top:18px">Du hast GitHub? Dann melde Fehler und Ideen am liebsten <a href="https://github.com/LeviiiCraft/gong-untis-widget/issues/new/choose">dort</a>, aber ohne Schulnamen, denn das kann jeder lesen.</p>
+    </div>
+    <div class="card warn"><h3>Schick niemandem dein Passwort</h3><p>Auch mir nicht, genauso wenig einen Schlüssel oder QR-Code. Mach auf Screenshots Namen unkenntlich.</p></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 LeviiiCraft. Alle Rechte vorbehalten. Inoffiziell, nicht mit den genannten Portalen verbunden.</span>
+  <span><a href="/">Startseite</a> · <a href="/beta">Beta</a> · <a href="https://github.com/LeviiiCraft/gong-untis-widget#datenschutz">Datenschutz</a> · <a href="https://github.com/LeviiiCraft/gong-untis-widget/blob/main/LICENSE">Lizenz</a></span>
+</div></footer>
+
+<script>
+// Ohne JavaScript stehen einfach alle Portale untereinander
+document.documentElement.classList.add("js");
+if (/Android/.test(navigator.userAgent)) document.body.classList.add("android");
+const chips = document.querySelectorAll(".chip"), toast = text => { document.querySelector(".toast")?.remove(); const t = Object.assign(document.createElement("div"), { className: "toast", textContent: text }); document.body.append(t); setTimeout(() => t.remove(), 2600); };
+chips.forEach(c => c.onclick = () => {
+  chips.forEach(x => x.setAttribute("aria-pressed", x === c));
+  document.querySelectorAll(".answer").forEach(a => a.classList.toggle("on", a.id === "p" + c.dataset.p));
+});
+// Links wie /hilfe#android öffnen gleich die passende Antwort
+const open = () => { const d = location.hash.length > 1 && document.getElementById(location.hash.slice(1)); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } };
+addEventListener("hashchange", open);
+document.querySelectorAll('a[href="#sso"]').forEach(a => a.addEventListener("click", () => setTimeout(open)));
+open();
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(document.getElementById("msg").textContent); toast("Text kopiert"); } catch (e) { toast("Bitte den Text gedrückt halten und kopieren"); }
+};
+</script>
+</body>
+</html>
