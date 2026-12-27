@@ -50,9 +50,12 @@ if (day) {
   const head = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? "add" : "delete"](e.target)); tone(); }, { rootMargin: "-32px 0px -88% 0px" });
   head.observe(hero); head.observe(day); tone();
   const marks = [...day.querySelectorAll(".marks i")];
-  const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(marks.indexOf(e.target)); tone(); } }), { rootMargin: "-50% 0px -50% 0px" });
+  // Auch bei einem schnellen Wisch jede Uhrzeit zeigen, eine nach der anderen
+  let ist = 0, soll = 0, lauf = 0;
+  const weiter = () => { if (ist === soll) return void (lauf = 0); go(ist += Math.sign(soll - ist)); tone(); lauf = setTimeout(weiter, calm ? 0 : 330); };
+  const eye = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) soll = marks.indexOf(e.target); }); if (!lauf) weiter(); }, { rootMargin: "-50% 0px -50% 0px" });
   marks.forEach(m => eye.observe(m));
-  picks.forEach((b, k) => b.addEventListener("click", () => scrollTo({ top: day.offsetTop + innerHeight * (k ? 0.09 + 0.22 * k : 0) })));
+  picks.forEach((b, k) => b.addEventListener("click", () => scrollTo({ top: k ? day.offsetTop + marks[k].offsetTop + marks[k].offsetHeight / (k === 4 ? 8 : 2) - innerHeight / 2 : day.offsetTop })));
 }
 
 // Links wie hilfe/#android öffnen gleich die passende Antwort
