@@ -1,0 +1,67 @@
+// Gong-Website. Ohne JavaScript bleibt alles lesbar, hier kommt nur Bewegung und Komfort dazu
+const all = (s, f) => document.querySelectorAll(s).forEach(f), ua = navigator.userAgent, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const apple = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+if (/Android/.test(ua)) document.body.classList.add("android");
+else if (/TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(ua)) document.body.classList.add("inapp");
+const toast = text => { document.querySelector(".toast")?.remove(); const t = Object.assign(document.createElement("div"), { className: "toast", textContent: text }); t.setAttribute("role", "status"); document.body.append(t); setTimeout(() => t.remove(), 2600); };
+
+// Einmal auftauchen, dann nie wieder anfassen
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+all(".rv", e => seen.observe(e));
+
+// Die Glocke. Der Ton entsteht im Browser und nur, wenn jemand sie antippt
+let audio;
+const sound = () => {
+  try {
+    audio ||= new AudioContext(); audio.resume();
+    const now = audio.currentTime, out = audio.createGain(); out.gain.value = 0.16; out.connect(audio.destination);
+    [[523, 1, 2.6], [659, 0.5, 2], [1049, 0.45, 1.5], [1571, 0.25, 0.9], [2210, 0.12, 0.5]].forEach(([f, v, t]) => {
+      const o = audio.createOscillator(), g = audio.createGain(); o.frequency.value = f;
+      g.gain.setValueAtTime(0, now); g.gain.linearRampToValueAtTime(v, now + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, now + t);
+      o.connect(g).connect(out); o.start(now); o.stop(now + t);
+    });
+  } catch (e) {}
+};
+const swing = b => { b.classList.remove("swing"); void b.getBoundingClientRect(); b.classList.add("swing"); };
+all(".ring", b => {
+  b.addEventListener("click", () => { swing(b); sound(); });
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => swing(b), 350); } }, { threshold: 0.8 }).observe(b);
+});
+
+// Der Schultag: Beim Scrollen wechseln Uhr, Farbe, Text und Bild. Antippen einer Uhrzeit springt dorthin
+const day = document.querySelector(".day");
+if (day) {
+  const stage = day.querySelector(".stage"), capts = [...day.querySelectorAll(".capt")], pics = [...day.querySelectorAll(".shots .pic")], bars = [...day.querySelectorAll(".hours b")];
+  const clock = day.querySelector(".clock"), small = day.querySelector(".bar span"), times = capts.map(c => c.dataset.t);
+  clock.innerHTML = [..."00:00"].map(c => c === ":" ? "<span>:</span>" : `<span class="reel"><span>${[..."0123456789"].map(n => `<i>${n}</i>`).join("")}</span></span>`).join("");
+  const reels = [...clock.querySelectorAll(".reel>span")], FULL = [[0, 0, 0, 0], [1, 0.8, 0, 0], [1, 1, 0.47, 0], [1, 1, 1, 0.87], [1, 1, 1, 1]];
+  const picks = [...day.querySelectorAll(".times button")];
+  const go = i => {
+    picks.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    stage.dataset.s = i + 1; small.textContent = times[i];
+    [...times[i].replace(":", "")].forEach((n, k) => { reels[k].style.transform = `translateY(${-10 * n}%)`; });
+    capts.forEach((c, k) => { c.classList.toggle("on", k === i); c.classList.toggle("past", k < i); });
+    pics.forEach((p, k) => p.classList.toggle("on", k === i)); bars.forEach((b, k) => b.style.setProperty("--f", FULL[i][k]));
+  };
+  go(0);
+  // Der Kopf nimmt die Farbe der Fläche an, über der er gerade steht
+  const top = document.querySelector(".top"), hero = document.querySelector(".hero"), over = new Set([hero]);
+  const tone = () => { if (over.has(day)) top.dataset.tone = stage.dataset.s; else if (over.has(hero)) top.dataset.tone = "0"; else delete top.dataset.tone; };
+  const head = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? "add" : "delete"](e.target)); tone(); }, { rootMargin: "-32px 0px -88% 0px" });
+  head.observe(hero); head.observe(day); tone();
+  const marks = [...day.querySelectorAll(".marks i")];
+  const eye = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { go(marks.indexOf(e.target)); tone(); } }), { rootMargin: "-50% 0px -50% 0px" });
+  marks.forEach(m => eye.observe(m));
+  picks.forEach((b, k) => b.addEventListener("click", () => scrollTo({ top: day.offsetTop + innerHeight * (k ? 0.09 + 0.22 * k : 0) })));
+}
+
+// Links wie hilfe/#android öffnen gleich die passende Antwort
+const open = () => { const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d && d.tagName === "DETAILS") { d.open = true; d.scrollIntoView(); } };
+addEventListener("hashchange", open); all('a[href^="#"]', a => a.addEventListener("click", () => setTimeout(open))); open();
+
+// Gong läuft nur auf iPhone und iPad, sonst gibt es statt der Datei einen Hinweis
+if (!apple) all("[data-dl]", a => a.addEventListener("click", e => { e.preventDefault(); toast("Öffne diese Seite auf deinem iPhone"); }));
+all("[data-share]", b => b.addEventListener("click", async () => {
+  const url = "https://gong-app.de/", text = "Unser Stundenplan als Widget, mit Ausfällen und Countdown bis Schluss";
+  try { if (navigator.share) return await navigator.share({ title: "Gong", text, url }); await navigator.clipboard.writeText(`${text}: ${url}`); toast("Link kopiert"); } catch (e) {}
+}));

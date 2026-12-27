@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gong-app.de/sitemap.xml
