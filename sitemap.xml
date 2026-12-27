@@ -1,8 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://gong-app.de/</loc></url>
-<url><loc>https://gong-app.de/app/</loc></url>
+<url><loc>https://gong-app.de/funktionen/</loc></url>
+<url><loc>https://gong-app.de/widgets/</loc></url>
+<url><loc>https://gong-app.de/installieren/</loc></url>
 <url><loc>https://gong-app.de/hilfe/</loc></url>
+<url><loc>https://gong-app.de/hilfe/anmelden/</loc></url>
+<url><loc>https://gong-app.de/hilfe/plan/</loc></url>
+<url><loc>https://gong-app.de/hilfe/widgets/</loc></url>
+<url><loc>https://gong-app.de/hilfe/mitteilungen/</loc></url>
+<url><loc>https://gong-app.de/hilfe/siri/</loc></url>
+<url><loc>https://gong-app.de/hilfe/eigener-plan/</loc></url>
+<url><loc>https://gong-app.de/hilfe/probleme/</loc></url>
+<url><loc>https://gong-app.de/app/</loc></url>
 <url><loc>https://gong-app.de/beta/</loc></url>
 <url><loc>https://gong-app.de/datenschutz/</loc></url>
 <url><loc>https://gong-app.de/impressum/</loc></url>

@@ -6,6 +6,8 @@ Reines HTML ohne Bauschritt. Aussehen in `assets/gong.css`, Bewegung in `assets/
 
 - `beta/`: Seite für Tester. Der Installationscode dort muss zu `BETA.md` im Branch `beta` passen.
 - `app/`: Warteliste für die App (Formular bei Tally).
-- `hilfe/`: häufige Fragen. `/hilfe/#android` öffnet gleich die passende Antwort.
+- `funktionen/`, `widgets/`, `installieren/`: die Version für Scriptable, Bilder mit Beispieldaten in `assets/so/` (App) und `assets/wi/` (Widgets).
+- `hilfe/`: Übersicht mit Suche, je Thema eine Unterseite. Alte Links wie `/hilfe/#android` führen zur passenden Antwort.
+- Der Installationscode in `installieren/` muss zu `install.js` im Repo von Gong passen.
 - `datenschutz/` und `impressum/`: Die App verlinkt fest auf diese beiden Adressen.
 - `404.html` führt bei Tippfehlern zur Startseite, `CNAME` legt die Domain fest.

@@ -65,3 +65,13 @@ all("[data-share]", b => b.addEventListener("click", async () => {
   const url = "https://gong-app.de/", text = "Unser Stundenplan als Widget, mit Ausfällen und Countdown bis Schluss";
   try { if (navigator.share) return await navigator.share({ title: "Gong", text, url }); await navigator.clipboard.writeText(`${text}: ${url}`); toast("Link kopiert"); } catch (e) {}
 }));
+
+// Text aus einem Feld kopieren
+all("[data-kopie]", b => b.addEventListener("click", async () => {
+  const e = document.getElementById(b.dataset.kopie);
+  try { await navigator.clipboard.writeText(e.textContent); toast("Kopiert"); } catch (x) { getSelection().selectAllChildren(e); toast("Bitte den markierten Text kopieren"); }
+}));
+
+// Menü auf dem Handy: ein Tipp daneben schließt es
+const menu = document.querySelector(".menu");
+if (menu) { document.addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; }); document.addEventListener("keydown", e => { if (e.key === "Escape") menu.open = false; }); }
