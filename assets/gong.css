@@ -86,15 +86,8 @@ section{padding:clamp(84px,9vw,136px) 0}
 .day{padding:0;margin-top:clamp(80px,10vw,150px)}
 .stage{position:relative;overflow:clip;color:#fff;background:#1B2242}
 .day{position:relative}
-/* Kurz halten: ein Schultag kostet gut eine Bildschirmhöhe, mehr nervt */
-.js .day{height:205vh;height:205svh}
-.js .stage{position:sticky;top:0;height:100vh;height:100lvh;margin-bottom:calc(100svh - 100lvh)}
-.js .stage .wrap{height:100vh;height:100svh}
-/* Am Handy fährt ein Wisch weiter, deshalb etwas mehr Platz je Uhrzeit */
-@media (max-width:760px){.js .day{height:250svh}.marks i{top:calc(55svh + var(--k)*32svh)!important;height:32svh}.marks i:first-child{top:0!important;height:87svh}}
-.marks{position:absolute;inset:0;pointer-events:none}
-.marks i{position:absolute;left:0;width:1px;top:calc(48svh + var(--k)*22svh);height:22svh}
-.marks i:first-child{top:0;height:70svh}.marks i:last-child{height:auto;bottom:0}
+/* Läuft von selbst wie eine Story, mit Scrollen hat das nichts zu tun */
+.js .stage{height:100vh;height:100svh;min-height:600px;max-height:1100px}
 .co{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
 .co:nth-child(1){background:#1B2242}.co:nth-child(2){background:#FFC93C}.co:nth-child(3){background:#6A35DB}.co:nth-child(4){background:#87502F}.co:nth-child(5){background:#0B7F48}
 [data-s="1"] .co:nth-child(1),[data-s="2"] .co:nth-child(2),[data-s="3"] .co:nth-child(3),[data-s="4"] .co:nth-child(4),[data-s="5"] .co:nth-child(5){opacity:1}
@@ -111,18 +104,23 @@ section{padding:clamp(84px,9vw,136px) 0}
 .js .capt{position:absolute;inset:0 0 auto;margin:0;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .3s,transform .5s var(--out),visibility 0s .3s}
 .js .capt.past{transform:translateY(-26px)}
 .js .capt.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s .06s,transform .5s .06s var(--out),visibility 0s}
-.hours{display:grid;grid-template-columns:22fr 90fr 90fr 90fr;gap:7px;max-width:480px;margin-top:20px}
-.hours b{height:9px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,currentColor 24%,transparent)}
-.hours b::after{content:"";display:block;height:100%;border-radius:5px;background:currentColor;transform-origin:0 0;transform:scaleX(var(--f,0));transition:transform .5s var(--out)}
 .stage .phone{--w:min(350px,39svh);justify-self:center}
 .stage .shots .pic{opacity:0;transition:opacity .3s}
 .stage .shots .bar+.pic{opacity:1}
 .js .stage .shots .pic{opacity:0;transition:opacity 0s .3s}.js .stage .shots .pic.on{opacity:1;z-index:1;transition:opacity .28s}.stage .shots .bar{z-index:2}
 .times{display:none}
-.js .times{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0 -12px}
-.times button{border:0;min-height:44px;padding:0 12px;border-radius:22px;background:none;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums;cursor:pointer;opacity:.72;transition:opacity .2s,background-color .3s}
-.times button:hover{opacity:1}.times button[aria-pressed=true]{opacity:1;background:color-mix(in srgb,currentColor 20%,transparent)}
-@media (max-width:760px){.stage .wrap{grid-template-columns:1fr;align-content:start;gap:0;padding-top:78px}.clock{font-size:27vw}.capts{margin-top:14px;min-height:148px}.capt h3{margin-bottom:8px}.hours{margin-top:0;max-width:none}.js .times{flex-wrap:nowrap;justify-content:space-between;margin:8px -8px 14px}.times button{padding:0 9px}.stage .phone{--w:min(78vw,330px)}.js .stage .wrap{overflow:hidden}}
+.js .times{display:grid;grid-template-columns:repeat(5,1fr) 44px;gap:7px;align-items:end;max-width:540px;margin-top:18px}
+.times button{border:0;padding:16px 0 8px;background:none;text-align:left;font-weight:700;font-size:16px;line-height:1;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.times i{display:block;height:9px;margin-bottom:11px;border-radius:5px;overflow:hidden;background:color-mix(in srgb,currentColor 26%,transparent);transition:background-color .2s}
+.times button:hover i{background:color-mix(in srgb,currentColor 42%,transparent)}
+.times i::after{content:"";display:block;height:100%;border-radius:5px;background:currentColor;transform:scaleX(0);transform-origin:0 0}
+.times .da i::after,.times [aria-pressed=true] i::after{transform:none}
+.times [aria-pressed=true] i::after{animation:ablauf 4.6s linear both paused}.stage.run .times [aria-pressed=true] i::after{animation-play-state:running}
+@keyframes ablauf{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.times span{opacity:.72}.times [aria-pressed=true] span{opacity:1}
+.times .halt{width:44px;height:44px;padding:0;display:grid;place-items:center}.halt svg{width:20px;height:20px;fill:currentColor}.halt .los{display:none}.halt[aria-pressed=true] .los{display:block}.halt[aria-pressed=true] .pause{display:none}
+@media (prefers-reduced-motion:reduce){.times .halt{visibility:hidden}}
+@media (max-width:760px){.stage .wrap{grid-template-columns:1fr;align-content:start;gap:0;padding-top:78px}.clock{font-size:27vw}.capts{margin-top:14px;min-height:148px}.capt h3{margin-bottom:8px}.js .times{gap:6px;margin:0 0 16px;max-width:none}.times button{font-size:15px}.stage .phone{--w:min(78vw,330px)}.js .stage .wrap{overflow:hidden}}
 
 /* Zwei Spalten */
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}

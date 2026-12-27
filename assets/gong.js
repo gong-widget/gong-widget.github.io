@@ -28,20 +28,21 @@ all(".ring", b => {
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); setTimeout(() => swing(b), 350); } }, { threshold: 0.8 }).observe(b);
 });
 
-// Der Schultag: Beim Scrollen wechseln Uhr, Farbe, Text und Bild. Antippen einer Uhrzeit springt dorthin
+// Der Schultag läuft von selbst wie eine Story: Ist ein Balken voll, kommt die nächste Uhrzeit. Antippen springt dorthin
 const day = document.querySelector(".day");
 if (day) {
-  const stage = day.querySelector(".stage"), capts = [...day.querySelectorAll(".capt")], pics = [...day.querySelectorAll(".shots .pic")], bars = [...day.querySelectorAll(".hours b")];
+  const stage = day.querySelector(".stage"), capts = [...day.querySelectorAll(".capt")], pics = [...day.querySelectorAll(".shots .pic")];
   const clock = day.querySelector(".clock"), small = day.querySelector(".bar span"), times = capts.map(c => c.dataset.t);
   clock.innerHTML = [..."00:00"].map(c => c === ":" ? "<span>:</span>" : `<span class="reel"><span>${[..."0123456789"].map(n => `<i>${n}</i>`).join("")}</span></span>`).join("");
-  const reels = [...clock.querySelectorAll(".reel>span")], FULL = [[0, 0, 0, 0], [1, 0.8, 0, 0], [1, 1, 0.47, 0], [1, 1, 1, 0.87], [1, 1, 1, 1]];
-  const picks = [...day.querySelectorAll(".times button")];
+  const reels = [...clock.querySelectorAll(".reel>span")];
+  const picks = [...day.querySelectorAll("[data-z]")], halt = day.querySelector(".halt");
+  let ist = 0, sichtbar = false, stopp = false;
   const go = i => {
-    picks.forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+    ist = i; picks.forEach((b, k) => { b.setAttribute("aria-pressed", k === i); b.classList.toggle("da", k < i); });
     stage.dataset.s = i + 1; small.textContent = times[i];
     [...times[i].replace(":", "")].forEach((n, k) => { reels[k].style.transform = `translateY(${-10 * n}%)`; });
     capts.forEach((c, k) => { c.classList.toggle("on", k === i); c.classList.toggle("past", k < i); });
-    pics.forEach((p, k) => p.classList.toggle("on", k === i)); bars.forEach((b, k) => b.style.setProperty("--f", FULL[i][k]));
+    pics.forEach((p, k) => p.classList.toggle("on", k === i));
   };
   go(0);
   // Der Kopf nimmt die Farbe der Fläche an, über der er gerade steht
@@ -49,13 +50,13 @@ if (day) {
   const tone = () => { if (over.has(day)) top.dataset.tone = stage.dataset.s; else if (over.has(hero)) top.dataset.tone = "0"; else delete top.dataset.tone; };
   const head = new IntersectionObserver(es => { es.forEach(e => over[e.isIntersecting ? "add" : "delete"](e.target)); tone(); }, { rootMargin: "-32px 0px -88% 0px" });
   head.observe(hero); head.observe(day); tone();
-  const marks = [...day.querySelectorAll(".marks i")];
-  // Auch bei einem schnellen Wisch jede Uhrzeit zeigen, eine nach der anderen
-  let ist = 0, soll = 0, lauf = 0;
-  const weiter = () => { if (ist === soll) return void (lauf = 0); go(ist += Math.sign(soll - ist)); tone(); lauf = setTimeout(weiter, calm ? 0 : 330); };
-  const eye = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) soll = marks.indexOf(e.target); }); if (!lauf) weiter(); }, { rootMargin: "-50% 0px -50% 0px" });
-  marks.forEach(m => eye.observe(m));
-  picks.forEach((b, k) => b.addEventListener("click", () => scrollTo({ top: k ? day.offsetTop + marks[k].offsetTop + marks[k].offsetHeight / (k === 4 ? 8 : 2) - innerHeight / 2 : day.offsetTop })));
+  const lauf = () => stage.classList.toggle("run", sichtbar && !stopp && !document.hidden);
+  const zu = i => { if (i !== ist) { go(i); return tone(); } const b = picks[i]; b.setAttribute("aria-pressed", "false"); void b.offsetWidth; b.setAttribute("aria-pressed", "true"); };
+  picks.forEach((b, k) => { b.addEventListener("click", () => zu(k)); b.addEventListener("animationend", () => { if (k === ist) zu((k + 1) % picks.length); }); });
+  halt.addEventListener("click", () => { stopp = !stopp; halt.setAttribute("aria-pressed", stopp); halt.setAttribute("aria-label", stopp ? "Weiter" : "Anhalten"); lauf(); });
+  // Läuft nur, solange man es sieht
+  new IntersectionObserver(es => { sichtbar = es.at(-1).isIntersecting; lauf(); }, { threshold: 0.4 }).observe(stage);
+  document.addEventListener("visibilitychange", lauf);
 }
 
 // Links wie hilfe/#android öffnen gleich die passende Antwort
