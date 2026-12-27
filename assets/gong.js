@@ -5,8 +5,8 @@ if (/Android/.test(ua)) document.body.classList.add("android");
 else if (/TikTok|musical_ly|Bytedance|Instagram|FBAN|FBAV|Snapchat/i.test(ua)) document.body.classList.add("inapp");
 const toast = text => { document.querySelector(".toast")?.remove(); const t = Object.assign(document.createElement("div"), { className: "toast", textContent: text }); t.setAttribute("role", "status"); document.body.append(t); setTimeout(() => t.remove(), 2600); };
 
-// Einmal auftauchen, dann nie wieder anfassen
-const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+// Auftauchen beim Runterscrollen. Wer hochscrollt, sieht es rückwärts
+const seen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("in", e.isIntersecting || e.boundingClientRect.top < 0)), { rootMargin: "0px 0px -12% 0px" });
 all(".rv", e => seen.observe(e));
 
 // Die Glocke. Der Ton entsteht im Browser und nur, wenn jemand sie antippt
