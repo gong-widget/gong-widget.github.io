@@ -10,4 +10,5 @@ Reines HTML ohne Bauschritt. Aussehen in `assets/gong.css`, Bewegung in `assets/
 - `hilfe/`: Übersicht mit Suche, je Thema eine Unterseite. Alte Links wie `/hilfe/#android` führen zur passenden Antwort.
 - Der Installationscode in `installieren/` muss zu `install.js` im Repo von Gong passen.
 - `datenschutz/` und `impressum/`: Die App verlinkt fest auf diese beiden Adressen.
+- `portale/`: eine Seite je Schulportal. `sitemap.xml`, `favicon.ico` und `assets/logo.png` sind für Suchmaschinen.
 - `404.html` führt bei Tippfehlern zur Startseite, `CNAME` legt die Domain fest.

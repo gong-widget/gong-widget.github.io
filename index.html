@@ -3,20 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Gong: dein Stundenplan, dein Countdown bis Schluss</title>
-<meta name="description" content="Gong zeigt dir, was gerade dran ist, was ausfällt und wie lange es noch bis Schluss dauert. Für Schulen mit WebUntis, Schulmanager, Sdui, IServ, EduPage, DieSchulApp und Schulportal Hessen.">
+<title>Gong: Stundenplan-Widget mit Ausfällen und Countdown</title>
+<meta name="description" content="Dein Stundenplan als Widget: was jetzt dran ist, was ausfällt, wann Schluss ist. Für WebUntis, Schulmanager, IServ, Sdui, EduPage und mehr.">
 <meta name="theme-color" content="#FFC93C">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Gong: dein Stundenplan, dein Countdown bis Schluss">
-<meta property="og:description" content="Gong zeigt dir, was gerade dran ist, was ausfällt und wie lange es noch bis Schluss dauert. Für Schulen mit WebUntis, Schulmanager, Sdui, IServ, EduPage, DieSchulApp und Schulportal Hessen.">
+<meta property="og:site_name" content="Gong">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Gong: Stundenplan-Widget mit Ausfällen und Countdown">
+<meta property="og:description" content="Dein Stundenplan als Widget: was jetzt dran ist, was ausfällt, wann Schluss ist. Für WebUntis, Schulmanager, IServ, Sdui, EduPage und mehr.">
 <meta property="og:image" content="https://gong-app.de/og.png">
 <meta property="og:url" content="https://gong-app.de/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://gong-app.de/">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" href="assets/fonts/figtree-800.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/gong.css?v=2c1d72c2">
+<link rel="stylesheet" href="assets/gong.css?v=9d5f5e22">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://gong-app.de/#website","name":"Gong","alternateName":["Gong App","gong-app.de"],"url":"https://gong-app.de/","inLanguage":"de","publisher":{"@id":"https://gong-app.de/#gong"}},{"@type":"Organization","@id":"https://gong-app.de/#gong","name":"Gong","url":"https://gong-app.de/","logo":"https://gong-app.de/assets/logo.png","email":"support@gong-app.de","sameAs":["https://www.tiktok.com/@gong.widget"]}]}</script>
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -28,7 +33,7 @@
   <div class="in wrap">
     <button class="ring" type="button" aria-label="Glocke läuten"><svg viewBox="0 0 354 382" aria-hidden="true"><g class="b2"><path fill="#2B1D00" d="M125 333H229C229 362 206 382 177 382C148 382 125 362 125 333Z"/></g><g class="b1"><path fill="#2B1D00" d="M177 0C108 0 54 50 51 124C49 184 40 212 13 242C-12 270 0 303 30 303H324C354 303 366 270 341 242C314 212 305 184 303 124C300 50 246 0 177 0Z"/></g></svg></button>
     <h1>Gleich gongt’s.</h1>
-    <p class="lead">Gong zeigt dir, was gerade dran ist, was ausfällt und wie lange du noch durchhalten musst. Die App für iPhone und Android ist in Arbeit.</p>
+    <p class="lead">Dein Stundenplan auf einen Blick: was gerade dran ist, was ausfällt und wie lange du noch durchhalten musst. Die App für iPhone und Android ist in Arbeit.</p>
     <div class="ctas"><a class="btn ink" href="app/">Auf die Warteliste</a><a class="btn ghost" href="installieren/">Heute schon aufs iPhone</a></div>
     <div class="show" aria-hidden="true">
       <div class="fl fl1" style="--r:-7deg;--x:-6vw;--y:-90px"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/app/w-schluss-d.webp"><img src="assets/app/w-schluss-l.webp" width="420" height="420" alt=""></picture></div>
@@ -132,7 +137,7 @@
       <div class="tile w4 rv"><h3>Aufgaben, die nicht untergehen</h3><p style="max-width:17em">Hausaufgaben, Klausuren und Termine an einem Ort. Aus dem Portal oder selbst eingetragen.</p><div class="cut"><picture><source media="(prefers-color-scheme:dark)" srcset="assets/app/aufgaben-d.webp"><img src="assets/app/aufgaben-l.webp" width="720" height="1470" alt="Aufgaben und Klausuren in Gong" loading=lazy></picture></div></div>
       <div class="tile w2 gold rv" style="--i:1"><h3>Frag Siri</h3><div class="say"><span style="--i:0">Was ist meine nächste Stunde?</span><span style="--i:1">Geschichte, um 11:35 in Raum 204.</span><span style="--i:2">Und wann ist Schluss?</span><span style="--i:3">Um 13:05.</span></div></div>
       <div class="tile w2 night rv"><h3>Kein Server</h3><p>Dein Login und dein Plan bleiben auf deinem Handy. Gong spricht direkt mit dem Portal deiner Schule.</p><p><a href="datenschutz/" style="color:#fff">So geht Gong mit Daten um</a></p></div>
-      <div class="tile w4 rv" style="--i:1"><h3>Geht mit deinem Portal</h3><div class="names"><span style="--i:1">WebUntis</span><span style="--i:2">Schulmanager</span><span style="--i:3">Sdui</span><span style="--i:4">IServ</span><span style="--i:5">EduPage</span><span style="--i:6">DieSchulApp</span><span style="--i:7">Schulportal Hessen</span></div><p>Manche davon sind noch neu und erst an wenigen Schulen erprobt. Kein Portal? Dann trägst du deinen Plan selbst ein.</p><a class="more" href="hilfe/#portale">Geht meine Schule?</a></div>
+      <div class="tile w4 rv" style="--i:1"><h3>Geht mit deinem Portal</h3><div class="names"><span style="--i:1"><a href="portale/webuntis/">WebUntis</a></span><span style="--i:2"><a href="portale/schulmanager/">Schulmanager</a></span><span style="--i:3"><a href="portale/sdui/">Sdui</a></span><span style="--i:4"><a href="portale/iserv/">IServ</a></span><span style="--i:5"><a href="portale/edupage/">EduPage</a></span><span style="--i:6"><a href="portale/dieschulapp/">DieSchulApp</a></span><span style="--i:7"><a href="portale/schulportal-hessen/">Schulportal Hessen</a></span></div><p>Manche davon sind noch neu und erst an wenigen Schulen erprobt. Kein Portal? Dann trägst du deinen Plan selbst ein.</p><a class="more" href="portale/">Geht meine Schule?</a></div>
     </div>
   </div>
 </section>
@@ -180,7 +185,7 @@
   <div class="ctas"><a class="btn ink" href="app/">Auf die Warteliste</a><button class="btn ghost" type="button" data-share>Gong teilen</button></div>
 </div></div></section>
 </main>
-<footer><div class="wrap"><p>© 2026 Gong. Alle Rechte vorbehalten. Inoffiziell, nicht mit Untis, Schulmanager, Sdui, IServ, EduPage, DieSchulApp oder dem Schulportal Hessen verbunden.</p><nav aria-label="Fußzeile"><a href="#oben">Startseite</a><a href="funktionen/">Funktionen</a><a href="widgets/">Widgets</a><a href="installieren/">Installieren</a><a href="hilfe/">Hilfe</a><a href="app/">Warteliste</a><a href="beta/">Beta</a><a href="https://www.tiktok.com/@gong.widget">TikTok</a><a href="datenschutz/">Datenschutz</a><a href="impressum/">Impressum</a></nav></div></footer>
-<script src="assets/gong.js?v=2c1d72c2"></script>
+<footer><div class="wrap"><p>© 2026 Gong. Alle Rechte vorbehalten. Inoffiziell, nicht mit Untis, Schulmanager, Sdui, IServ, EduPage, DieSchulApp oder dem Schulportal Hessen verbunden.</p><nav aria-label="Fußzeile"><a href="#oben">Startseite</a><a href="funktionen/">Funktionen</a><a href="widgets/">Widgets</a><a href="installieren/">Installieren</a><a href="portale/">Portale</a><a href="hilfe/">Hilfe</a><a href="app/">Warteliste</a><a href="beta/">Beta</a><a href="https://www.tiktok.com/@gong.widget">TikTok</a><a href="datenschutz/">Datenschutz</a><a href="impressum/">Impressum</a></nav></div></footer>
+<script src="assets/gong.js?v=9d5f5e22"></script>
 </body>
 </html>
