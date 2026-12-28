@@ -1,6 +1,5 @@
-/* Macht sitemap.xml im Browser lesbar. Zum Anklicken gibt es gong-app.de/sitemap/ */
+/* Macht sitemap.xml im Browser lesbar. */
 urlset{display:block;max-width:820px;margin:0 auto;padding:56px 24px;font:500 17px/1.4 Figtree,system-ui,sans-serif;color:#121317;background:#F6F6F3}
-urlset::before{content:"Gong: Sitemap für Suchmaschinen";display:block;font-weight:800;font-size:34px;letter-spacing:-.03em;margin-bottom:10px}
-urlset::after{content:"Zum Anklicken: gong-app.de/sitemap/";display:block;margin-top:28px;font-weight:700}
+urlset::before{content:"Gong: alle Seiten";display:block;font-weight:800;font-size:34px;letter-spacing:-.03em;margin-bottom:10px}
 url{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1.5px solid #E0E0DA}
 loc{font-weight:600;overflow-wrap:anywhere}lastmod{color:#5F636D;white-space:nowrap}
